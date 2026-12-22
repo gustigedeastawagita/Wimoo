@@ -476,4 +476,117 @@
         </Setter>
     </Style>
 
+    <!-- ===== TAB BERBENTUK PIL (untuk navbar) =====
+         Tab aktif = pil ungu penuh dengan teks putih. Tab lain = teks abu-abu, dan sedikit terang saat disorot. -->
+    <Style x:Key="PillTab" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="2,0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Bd" Padding="14,8" CornerRadius="9" Background="Transparent">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!-- disorot kursor: latar abu keunguan tipis -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#E8E5F5"/>
+                        </Trigger>
+                        <!-- aktif: pil ungu + teks dan ikon putih (ditaruh setelah trigger di atas, jadi menang saat disorot) -->
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource PurpleBrush}"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== MENU TITIK TIGA: bergaya kartu (border tebal + bayangan keras) ===== -->
+    <Style TargetType="ContextMenu">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <!-- HasDropShadow=True membuat jendela popup transparan, supaya sudut membulat terlihat.
+             Bayangan bawaan Windows tidak dipakai (template ini menggambar bayangannya sendiri). -->
+        <Setter Property="HasDropShadow" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContextMenu">
+                    <!-- Ruang kosong transparan di kanan dan bawah supaya bayangan tidak terpotong -->
+                    <Border Padding="0,0,4,4" Background="Transparent">
+                        <Grid>
+                            <!-- bayangan keras: kotak gelap yang digeser 4px ke kanan-bawah -->
+                            <Border Background="{StaticResource InkBrush}" CornerRadius="14" Margin="4,4,-4,-4"/>
+
+                            <!-- badan menu: putih, border tebal, sudut bulat -->
+                            <Border Background="White" BorderBrush="{StaticResource InkBrush}" BorderThickness="2"
+                                    CornerRadius="14" Padding="6" MinWidth="190">
+                                <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== ITEM MENU: ikon di kiri, ungu muda saat disorot ===== -->
+    <Style TargetType="MenuItem">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="Bd" Background="Transparent" CornerRadius="8" Padding="10,8"
+                            SnapsToDevicePixels="True">
+                        <StackPanel Orientation="Horizontal">
+                            <!-- ikon (diisi lewat MenuItem.Icon) dan teks (Header) -->
+                            <ContentPresenter ContentSource="Icon" Width="20" VerticalAlignment="Center"
+                                              HorizontalAlignment="Left"/>
+                            <ContentPresenter ContentSource="Header" Margin="8,0,16,0" VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!-- disorot (kursor atau keyboard): latar ungu muda dan teks ungu -->
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#EEEAFF"/>
+                            <Setter Property="Foreground" Value="{StaticResource PurpleBrush}"/>
+                        </Trigger>
+                        <!-- item berbahaya (Tag="danger"): saat disorot latarnya merah muda.
+                             Warna teks merahnya diatur langsung di item, jadi tidak ikut berubah jadi ungu. -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsHighlighted" Value="True"/>
+                                <Condition Property="Tag" Value="danger"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Bd" Property="Background" Value="#FBE9EC"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== GARIS PEMISAH DI DALAM MENU ===== -->
+    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Separator">
+                    <Border Height="0" BorderBrush="#E4E2EF" BorderThickness="0,1.5,0,0" Margin="4,6"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 </ResourceDictionary>
