@@ -174,8 +174,8 @@ Requirements:
 - Visual Studio with the **.NET desktop development** workload (or any editor and the `dotnet` CLI)
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
-cd YOUR-REPO
+git clone https://github.com/gustigedeastawagita/Wimoo.git
+cd Wimoo
 dotnet build
 ```
 
